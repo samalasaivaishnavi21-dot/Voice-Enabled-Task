@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Voice RAG Studio"
+description = "A judge-ready multilingual voice question answering app that records real microphone audio, transcribes it with Sarvam Saaras v3, retrieves grounded evidence from MSMARCO-XI, and explains every answer with guardrails and latency metrics."
+version = "1.0.0"
+id = "artifacts/voice-rag"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26201
+
+[services.development]
+run = "pnpm --filter @workspace/voice-rag run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/voice-rag", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/voice-rag/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26201"
+BASE_PATH = "/"
