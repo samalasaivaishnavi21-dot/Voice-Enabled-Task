@@ -1,0 +1,284 @@
+IMPORTANT: MAKE UI-ONLY CHANGES. DO NOT MODIFY ANY FUNCTIONALITY.
+
+The current Voice RAG application is working correctly.
+
+I have verified that:
+- microphone recording works
+- Sarvam Saaras v3 STT works
+- voice transcription works
+- multilingual language selection works
+- English (en-IN) works
+- Hindi (hi-IN) works
+- Telugu (te-IN) works
+- Tamil (ta-IN) works
+- Kannada (kn-IN) works
+
+DO NOT TOUCH OR BREAK ANY OF THESE FEATURES.
+
+I only want to clean up the unnecessary template/demo-looking content in the middle of the website and make the interface cleaner and more professional.
+
+FIRST inspect the current frontend and identify the UI components responsible for the unnecessary template content.
+
+ONLY modify the presentation/UI.
+
+DO NOT modify:
+- Sarvam API integration
+- microphone recording
+- MediaRecorder
+- speech-to-text
+- language mapping
+- language selection logic
+- MSMARCO-XI ingestion
+- vector database
+- retrieval
+- hybrid search
+- chunking
+- embeddings
+- RAG generation
+- grounding
+- guardrails
+- orchestration
+- backend APIs
+- environment variables
+- authentication
+- latency measurement
+- benchmark code
+- React Query configuration
+- API request/response logic
+- state management logic unless absolutely required only to remove a visual element
+
+DO NOT change the existing working functionality.
+
+==================================================
+UI CLEANUP
+==================================================
+
+Remove ONLY unnecessary template/demo/promotional content that does not contribute to the actual Voice RAG workflow.
+
+The current page contains sections such as:
+
+"Ask the corpus"
+
+"01 Capture"
+
+"02 Retrieve"
+
+"03 Ground"
+
+"System readiness"
+
+"Waiting for production inputs"
+
+"MSMARCO-XI index not installed"
+
+"Corpus 0 chunks"
+
+"Sarvam STT Connected"
+
+"Generation Provider not configured"
+
+"Latest transcript"
+
+"Grounded answer"
+
+"Evidence trail"
+
+"Latency lab"
+
+Some of these are useful functional status indicators, but the page currently feels like a template/demo dashboard.
+
+Do NOT blindly delete all of these.
+
+Instead, simplify the visual presentation so that the page looks like a polished real product rather than a generated template.
+
+Keep information that is genuinely useful to the user/judge.
+
+Remove redundant decorative headings, repeated explanatory text, excessive numbered sections, unnecessary placeholder cards, and template-like copy.
+
+==================================================
+DESIRED USER EXPERIENCE
+==================================================
+
+The page should primarily focus on:
+
+1. Application title / short description
+2. Language selector
+3. Voice recording button
+4. Text input
+5. Transcription
+6. Grounded answer
+7. Evidence/source information
+8. Relevant system/latency status
+
+The voice interaction should be the visual focus.
+
+Make the page feel clean, modern, minimal and professional.
+
+Do not overcrowd the middle of the page with cards.
+
+Do not make it look like a generic AI dashboard template.
+
+Do not add unnecessary animations.
+
+Do not add fake statistics.
+
+Do not add fake example questions.
+
+Do not add default questions.
+
+Do not add photosynthesis or any other hardcoded example query.
+
+==================================================
+IMPORTANT CURRENT STATUS
+==================================================
+
+The application currently correctly shows that:
+
+MSMARCO-XI index is not installed.
+
+This is a REAL backend status.
+
+DO NOT hide or fake this status.
+
+However, present it in a clean, unobtrusive configuration/status area rather than making it dominate the main interface.
+
+Likewise, if the generation provider is not configured, show that as a concise configuration/status message.
+
+Do NOT replace these real states with fake "ready" messages.
+
+Sarvam STT is currently working and should continue to show as connected/ready if the existing health check confirms it.
+
+==================================================
+REMOVE TEMPLATE-LIKE COPY
+==================================================
+
+Replace unnecessary verbose instructional/template text with concise product-oriented copy.
+
+For example, instead of large repeated sections explaining:
+
+"Record a question or type it below."
+
+"Microphone → Sarvam Saaras v3"
+
+"Generated only after retrieval and verification."
+
+"Top retrieved passages with hybrid scores."
+
+"Live samples, never fabricated."
+
+Use concise labels where appropriate.
+
+Do not remove useful information.
+
+==================================================
+VISUAL HIERARCHY
+==================================================
+
+Create a clear hierarchy:
+
+MAIN:
+Voice question / text question
+
+THEN:
+Transcript
+
+THEN:
+Grounded answer
+
+THEN:
+Evidence
+
+SECONDARY:
+System status / technical metrics
+
+The user should immediately understand:
+
+"Choose a language → speak → get a grounded answer."
+
+==================================================
+DO NOT CHANGE FUNCTIONAL TEXT
+==================================================
+
+Keep the actual language options exactly functional:
+
+English · en-IN
+हिन्दी · hi-IN
+తెలుగు · te-IN
+தமிழ் · ta-IN
+ಕನ್ನಡ · kn-IN
+
+Do not change their underlying values or API mappings.
+
+==================================================
+DO NOT TOUCH THE BACKEND
+==================================================
+
+This task is STRICTLY frontend UI cleanup.
+
+Do not modify backend files unless absolutely necessary for compilation.
+
+Do not modify API routes.
+
+Do not modify Sarvam integration.
+
+Do not modify RAG logic.
+
+Do not modify retrieval.
+
+Do not modify chunking.
+
+Do not modify environment variables.
+
+Do not modify database/index logic.
+
+==================================================
+PRESERVE EVERYTHING THAT CURRENTLY WORKS
+==================================================
+
+The current voice and language functionality is considered VERIFIED.
+
+Treat it as frozen.
+
+Do not refactor it.
+
+Do not replace components that handle microphone recording or Sarvam requests.
+
+Do not change state flow related to voice transcription.
+
+==================================================
+AFTER CHANGES
+==================================================
+
+Run the application and verify:
+
+1. Page loads.
+2. Language selector still works.
+3. English still maps to en-IN.
+4. Hindi still maps to hi-IN.
+5. Telugu still maps to te-IN.
+6. Tamil still maps to ta-IN.
+7. Kannada still maps to kn-IN.
+8. Microphone button still works.
+9. Sarvam transcription still works.
+10. Text input still works.
+11. No hardcoded/default question appears.
+12. No photosynthesis example appears.
+13. No backend/API behavior was changed.
+14. No existing functionality was removed.
+
+If the UI cleanup causes any functional regression, immediately revert that specific change and preserve the working functionality.
+
+IMPORTANT:
+Do not make any further feature additions.
+
+Do not add new AI functionality.
+
+Do not redesign the entire application.
+
+Do not change the architecture.
+
+ONLY clean up the unnecessary template-looking UI elements and improve the visual hierarchy.
+
+Make the smallest possible changes necessary.
+
+When finished, report exactly which frontend files were modified.

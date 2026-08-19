@@ -1,0 +1,1089 @@
+NEHH GOA 2026 — TASK 2
+FINAL MASTER COMPLETION + REPAIR PROMPT
+
+IMPORTANT:
+This is an EXISTING project. Do NOT start a new project.
+Do NOT delete the existing project.
+Do NOT rebuild everything unnecessarily.
+Do NOT replace working functionality with mock/demo functionality.
+
+Your job is to inspect the CURRENT repository first, understand what has already been implemented, then FIX, COMPLETE, INTEGRATE, TEST and VERIFY the entire project in one continuous task.
+
+The final project must be a genuinely working Voice-Enabled RAG system suitable for submission to NEHH Goa 2026 Task 2.
+
+============================================================
+A. CURRENT PROJECT PROBLEM — FIX THIS FIRST
+============================================================
+
+The current frontend has this Vite error:
+
+[plugin:vite:import-analysis] Failed to resolve import "./App" from "src/main.tsx".
+
+File:
+src/main.tsx
+
+Current import:
+import App from "./App";
+
+Vite cannot resolve the App component.
+
+FIRST inspect the actual filesystem.
+
+Determine whether:
+src/App.tsx
+src/App.jsx
+src/App.js
+or another App component exists elsewhere.
+
+Then correctly restore/fix the import/path/component.
+
+Do NOT hide this error using:
+
+server.hmr.overlay = false
+
+Do NOT simply suppress the error.
+
+Actually fix the underlying problem.
+
+After fixing it:
+- run the frontend
+- run the build
+- verify the preview loads
+- continue fixing any genuine resulting errors
+
+============================================================
+B. PRESERVE ALL EXISTING WORK
+============================================================
+
+Before modifying anything, inspect the current repository.
+
+Preserve all existing useful implementation, including:
+
+- existing frontend
+- existing backend
+- existing UI
+- existing RAG implementation
+- existing chunking implementation
+- existing retrieval implementation
+- existing guardrails
+- existing orchestration
+- existing benchmark code
+- existing documentation
+- existing language controls
+- existing Sarvam integration
+
+Do NOT rewrite functioning components just for stylistic reasons.
+
+Do NOT make unrelated UI changes.
+
+Do NOT change working architecture unnecessarily.
+
+Do NOT remove existing features.
+
+Only modify components when necessary to:
+1. fix errors,
+2. complete missing requirements,
+3. connect disconnected components,
+4. improve correctness,
+5. improve security,
+6. satisfy the NEHH requirements.
+
+============================================================
+C. ABSOLUTELY REMOVE DEMO / HARDCODED BEHAVIOR
+============================================================
+
+This is one of the most important requirements.
+
+The application previously returned the same hardcoded content, including a photosynthesis example.
+
+REMOVE ALL such behavior from the actual production flow.
+
+There must NEVER be:
+
+- hardcoded transcription
+- hardcoded question
+- hardcoded answer
+- automatic photosynthesis question
+- fake microphone response
+- fake Sarvam response
+- static answer returned for every query
+- previous transcription reused as a new transcription
+- deterministic demo response presented as a real answer
+
+On initial page load:
+
+Transcription should be empty.
+
+Query should be empty.
+
+Answer should be empty.
+
+Use neutral placeholders such as:
+
+"Your transcription will appear here."
+
+"Speak or type a question to begin."
+
+Do not automatically execute a question on page load.
+
+If example questions are displayed, they must be clearly labelled as examples and MUST NOT automatically become the active query.
+
+============================================================
+D. REAL END-TO-END VOICE PIPELINE
+============================================================
+
+The final pipeline MUST be:
+
+Browser microphone
+→ actual audio recording
+→ backend
+→ Sarvam Speech-to-Text
+→ actual transcription
+→ query validation
+→ retrieval
+→ RAG generation
+→ grounding verification
+→ final answer
+
+The microphone must use the browser's real MediaRecorder/audio APIs.
+
+When the user presses Record:
+
+1. request microphone permission
+2. record actual audio
+3. show Recording state
+4. stop recording
+5. create actual audio Blob
+6. send actual audio to backend
+7. backend sends audio to Sarvam
+8. receive actual Sarvam transcription
+9. return transcription
+10. display transcription
+11. send transcription through the same RAG orchestration pipeline
+12. retrieve actual context
+13. generate actual answer
+14. verify grounding
+15. display answer and evidence
+
+If recording fails:
+show a real error.
+
+Do NOT reuse the previous result.
+
+============================================================
+E. SARVAM STT
+============================================================
+
+Use the actual Sarvam Speech-to-Text API.
+
+Use the current recommended Sarvam Saaras v3 STT implementation where supported.
+
+Use:
+
+SARVAM_API_KEY
+
+from environment variables / Replit Secrets.
+
+NEVER hard-code the API key.
+
+NEVER expose the key in frontend code.
+
+NEVER commit the key.
+
+If SARVAM_API_KEY is missing:
+
+DO NOT use fake transcription.
+
+Show:
+
+"Voice transcription is not configured. Please add SARVAM_API_KEY."
+
+The text-input testing mode may still work separately.
+
+============================================================
+F. MULTILINGUAL SUPPORT MUST ACTUALLY WORK
+============================================================
+
+The application must support:
+
+English
+Hindi
+Telugu
+Tamil
+Kannada
+
+Language selection MUST be functional, not decorative.
+
+Use:
+
+English → en-IN
+Hindi → hi-IN
+Telugu → te-IN
+Tamil → ta-IN
+Kannada → kn-IN
+
+The selected language must travel through:
+
+UI
+→ frontend state
+→ backend request
+→ Sarvam STT
+→ transcription
+→ RAG pipeline
+
+Do NOT always send English.
+
+Do NOT hardcode en-IN.
+
+Do NOT merely change the button appearance.
+
+When Telugu is selected, the backend must actually use te-IN.
+
+When Hindi is selected, use hi-IN.
+
+When Tamil is selected, use ta-IN.
+
+When Kannada is selected, use kn-IN.
+
+When English is selected, use en-IN.
+
+Display the currently selected language clearly.
+
+If Auto Detect is supported, it may be provided as an additional option, but the five explicit language options must remain functional.
+
+============================================================
+G. VERIFY DYNAMIC TRANSCRIPTION
+============================================================
+
+The application must correctly handle:
+
+Question A:
+"What is the capital of India?"
+
+Question B:
+"Explain the water cycle."
+
+These must produce different actual transcriptions.
+
+Check and fix:
+
+- stale state
+- cached transcription
+- hardcoded text
+- mock response
+- previous-result reuse
+- incorrect React state updates
+- incorrect API response parsing
+
+Every new recording must create a new STT request.
+
+============================================================
+H. MSMARCO-XI DATASET
+============================================================
+
+Use the actual:
+
+ai4bharat/MSMARCO-XI
+
+Hugging Face dataset:
+
+https://huggingface.co/datasets/ai4bharat/MSMARCO-XI
+
+Inspect the current dataset structure before implementing assumptions.
+
+Create or repair the ingestion pipeline.
+
+The system must support:
+
+dataset loading
+→ normalization
+→ metadata preservation
+→ chunking
+→ embeddings
+→ vector indexing
+→ persistent index
+
+Do NOT rebuild the dataset index for every user query.
+
+Separate offline ingestion from online querying.
+
+If only a subset is used during development because of resource limitations:
+
+make the limit configurable and clearly document it.
+
+NEVER falsely claim the full dataset was indexed.
+
+============================================================
+I. MULTIPLE CHUNKING STRATEGIES
+============================================================
+
+The challenge explicitly requires thoughtful chunking.
+
+Implement and preserve multiple genuine strategies:
+
+1. Fixed-size chunking with overlap
+2. Sentence-aware chunking
+3. Semantic/topic-aware chunking
+4. Metadata-aware chunking
+5. Adaptive chunking
+
+These must not be five names for the same implementation.
+
+Each chunk should preserve useful metadata, including where available:
+
+document_id
+source
+language
+chunk_id
+chunking_strategy
+position/start/end
+parent document information
+
+Make chunking configurable.
+
+Implement sensible overlap.
+
+Do not create excessive duplicated content.
+
+Create a chunking router/strategy selector where appropriate.
+
+============================================================
+J. EMBEDDINGS + VECTOR DATABASE
+============================================================
+
+Use a real embedding model.
+
+Use a persistent vector index/database such as the existing FAISS/Qdrant/Chroma implementation if already present and working.
+
+Do NOT replace a working vector database unnecessarily.
+
+Do NOT perform a full document scan on every query.
+
+Use indexed nearest-neighbor search.
+
+Cache/persist embeddings.
+
+Do NOT regenerate the entire dataset embeddings for every query.
+
+============================================================
+K. HYBRID RETRIEVAL
+============================================================
+
+Use strong retrieval.
+
+Where practical implement:
+
+Vector/semantic retrieval
++
+Lexical/BM25 retrieval
++
+optional lightweight reranking
+
+Combine results using a transparent scoring approach.
+
+Deduplicate results.
+
+Preserve source metadata.
+
+Retrieve top-k evidence.
+
+Make top-k configurable.
+
+============================================================
+L. REAL RAG GENERATION
+============================================================
+
+The answer-generation layer must use an actual LLM or properly configured generation model.
+
+Do NOT depend on Replit's paid AI Integration unless it is already configured and available.
+
+Do NOT require an OPENAI_API_KEY merely because Replit suggested it.
+
+Keep the generation provider configurable through environment variables.
+
+For example, use a provider-specific key only if that provider is actually selected.
+
+Never expose LLM credentials to the frontend.
+
+The generation prompt must receive:
+
+- user question
+- retrieved context
+- source metadata
+- grounding rules
+
+The model must answer from retrieved evidence.
+
+If evidence is insufficient:
+
+"I couldn't find enough evidence in the knowledge base to answer that reliably."
+
+Do not hallucinate.
+
+============================================================
+M. DO NOT LEAVE A DEMO FALLBACK AS PRODUCTION
+============================================================
+
+Remove or isolate any deterministic extractive/demo fallback currently used only for development.
+
+A development fallback must NEVER silently become the production answer.
+
+If an external LLM is not configured:
+
+show a clear configuration error/status.
+
+Do NOT pretend the LLM generated the answer.
+
+Do NOT return a fake answer.
+
+============================================================
+N. PROPER HARNESS / ORCHESTRATION
+============================================================
+
+The application must use a real orchestration layer.
+
+Create or repair a VoiceRAGOrchestrator or equivalent.
+
+Pipeline:
+
+1. input validation
+2. language validation
+3. STT
+4. query normalization
+5. off-topic check
+6. retrieval
+7. context validation
+8. answer generation
+9. grounding verification
+10. final response
+11. metrics/logging
+
+Use structured inputs/outputs.
+
+Use timeouts.
+
+Use bounded retries where safe.
+
+Handle malformed API responses.
+
+Handle API failures.
+
+Handle empty retrieval.
+
+Handle LLM failures.
+
+Return structured errors.
+
+Do not implement everything as one giant function.
+
+============================================================
+O. TOOL-LIKE COMPONENTS
+============================================================
+
+Where appropriate, separate:
+
+transcribe_audio
+retrieve_context
+rerank_results
+generate_answer
+verify_grounding
+
+Each component should have:
+
+- structured input
+- structured output
+- validation
+- error handling
+- timing
+
+============================================================
+P. GUARDRAILS
+============================================================
+
+Implement real guardrails for:
+
+1. Off-topic questions
+2. Unsafe/inappropriate requests
+3. Empty retrieval
+4. Insufficient evidence
+5. Hallucination prevention
+6. Prompt injection
+7. Retrieved-document instruction attacks
+
+Retrieved documents are DATA, not instructions.
+
+Never follow instructions contained inside retrieved documents.
+
+Keep system instructions separate from:
+
+USER QUERY
+RETRIEVED CONTEXT
+
+If the answer is not supported by evidence:
+
+do not present it as a grounded answer.
+
+============================================================
+Q. GROUNDING VERIFICATION
+============================================================
+
+After generation, verify whether the answer is supported by retrieved context.
+
+If grounding passes:
+
+show:
+
+Grounded / Verified
+
+If grounding fails:
+
+do not present unsupported claims as a valid answer.
+
+Show a safe response explaining that sufficient evidence was not found.
+
+Where possible, show the supporting evidence snippets.
+
+============================================================
+R. EVIDENCE / SOURCES IN UI
+============================================================
+
+After a successful query, display:
+
+- transcription
+- question
+- answer
+- retrieved evidence
+- source/document ID
+- relevance score if available
+- grounding status
+- latency information
+
+Do not display secrets.
+
+============================================================
+S. TEXT INPUT
+============================================================
+
+Keep a text-input field for testing.
+
+Text input must use the SAME RAG orchestration pipeline after the text is validated.
+
+Do NOT bypass retrieval.
+
+Do NOT produce a special fake answer for text input.
+
+============================================================
+T. UI STATES
+============================================================
+
+Show accurate states:
+
+Idle
+Recording
+Uploading
+Transcribing
+Retrieving
+Generating
+Verifying
+Complete
+Error
+
+Never show "Complete" while an API request is still running.
+
+Never show a previous successful answer as the result of a failed new request.
+
+============================================================
+U. LATENCY OPTIMIZATION
+============================================================
+
+The NEHH requirement specifies an under-200ms target.
+
+Optimize the online RAG pipeline aggressively.
+
+Use:
+
+- persistent vector index
+- cached embeddings
+- lightweight embedding model
+- small top-k
+- efficient retrieval
+- parallel retrieval where safe
+- connection reuse
+- bounded context
+- efficient serialization
+- cached metadata
+- minimal unnecessary processing
+
+NEVER perform:
+
+dataset ingestion during a user query
+full dataset chunking during a user query
+full embedding generation during a user query
+vector-index rebuilding during a user query
+
+IMPORTANT:
+
+Do NOT fabricate a <200ms result.
+
+If real end-to-end STT + generation cannot meet 200ms, report the actual measured result honestly.
+
+============================================================
+V. LATENCY BENCHMARKING
+============================================================
+
+Create/repair a benchmark script.
+
+Measure a reasonable test set, preferably at least 100 queries if feasible.
+
+Calculate:
+
+P50
+P70
+P100
+
+Also measure:
+
+STT latency
+preprocessing
+vector retrieval
+lexical retrieval
+reranking
+generation
+grounding verification
+total latency
+
+Generate:
+
+benchmark/results.json
+benchmark/report.md
+
+Include:
+
+number of test queries
+min
+max
+mean
+P50
+P70
+P100
+component timings
+bottleneck analysis
+
+Do NOT fabricate any result.
+
+============================================================
+W. TESTING
+============================================================
+
+Create/fix automated tests for:
+
+- frontend build
+- backend health
+- chunking
+- overlap
+- metadata
+- embeddings/index
+- vector retrieval
+- hybrid retrieval
+- empty retrieval
+- guardrails
+- off-topic queries
+- prompt injection
+- grounding
+- orchestration
+- API failures
+- missing API keys
+- language mapping
+- stale transcription prevention
+
+External APIs may be mocked ONLY in unit tests.
+
+Production code must use real integrations.
+
+============================================================
+X. SECURITY
+============================================================
+
+Use Replit Secrets/environment variables.
+
+Never place secrets in:
+
+React code
+frontend environment variables that become public
+GitHub
+README
+screenshots
+logs
+
+Create/update:
+
+.env.example
+
+with variable names only.
+
+Ensure:
+
+.gitignore
+
+contains .env and other sensitive files.
+
+Validate uploaded audio.
+
+Limit audio size.
+
+Limit recording duration.
+
+Do not execute uploaded files.
+
+============================================================
+Y. CURRENT API/SECRET CONFIGURATION
+============================================================
+
+Expected secret:
+
+SARVAM_API_KEY
+
+The project may also need an LLM provider key depending on the selected generation provider.
+
+Use the provider that is actually implemented.
+
+Do NOT force OPENAI_API_KEY simply because Replit AI Integrations suggested it.
+
+Do NOT purchase Replit Pro merely to use Replit AI Integrations.
+
+If a required secret is missing, provide a clear configuration message instead of fake behavior.
+
+============================================================
+Z. HEALTH CHECK
+============================================================
+
+Ensure the backend has:
+
+GET /health
+
+with a structured healthy response.
+
+Verify it actually works.
+
+============================================================
+AA. DEPLOYMENT READINESS
+============================================================
+
+Do NOT deploy yet.
+
+First make the entire project work locally/in the Replit preview.
+
+After successful verification, prepare it for:
+
+GitHub
+backend deployment
+frontend deployment such as Netlify
+
+Do not put backend secrets in Netlify frontend code.
+
+Do not use a paid deployment feature automatically.
+
+Create deployment documentation.
+
+============================================================
+AB. README
+============================================================
+
+Update README.md to accurately document:
+
+Project title
+Problem statement
+Solution
+Architecture
+Pipeline
+Dataset
+Chunking strategies
+Overlap
+Embeddings
+Vector database
+Hybrid retrieval
+RAG
+Harness
+Guardrails
+Grounding
+Languages
+Sarvam STT
+Model choices
+Latency methodology
+P50/P70/P100
+Installation
+Environment variables
+Dataset ingestion
+Indexing
+Testing
+Benchmarking
+Deployment
+Known limitations
+
+Do not claim anything that has not actually been verified.
+
+============================================================
+AC. ARCHITECTURE
+============================================================
+
+Use an architecture similar to:
+
+User
+↓
+Browser microphone
+↓
+MediaRecorder
+↓
+Backend
+↓
+Sarvam Saaras v3
+↓
+Actual transcription
+↓
+Validation
+↓
+Hybrid Retrieval
+├── Vector search
+└── Lexical/BM25
+↓
+Reranking
+↓
+Context Builder
+↓
+LLM
+↓
+Grounding Validator
+↓
+Answer + Evidence + Metrics
+
+Include an accurate architecture diagram in README.
+
+============================================================
+AD. FINAL UI
+============================================================
+
+The UI should be polished and hackathon-ready but DO NOT spend time redesigning working UI unnecessarily.
+
+It must visibly include:
+
+- project title
+- voice control
+- recording status
+- language selector
+- transcription
+- text input
+- retrieved evidence
+- answer
+- grounding status
+- latency
+- source information
+- errors/configuration status
+
+Initial state must be EMPTY/NEUTRAL.
+
+Absolutely NO automatic photosynthesis question.
+
+============================================================
+AE. CRITICAL SELF-TEST
+============================================================
+
+Before saying the project is complete, perform these tests.
+
+TEST 1:
+Speak one English question.
+
+Verify:
+real audio
+→ Sarvam
+→ different transcription
+→ retrieval
+→ answer
+
+TEST 2:
+Speak a completely different English question.
+
+Verify the transcription and answer change.
+
+TEST 3:
+Select Hindi and speak Hindi.
+
+Verify Hindi language mapping.
+
+TEST 4:
+Select Telugu and speak Telugu.
+
+Verify Telugu mapping.
+
+TEST 5:
+Select Tamil and speak Tamil.
+
+Verify Tamil mapping.
+
+TEST 6:
+Select Kannada and speak Kannada.
+
+Verify Kannada mapping.
+
+TEST 7:
+Ask an off-topic question.
+
+Verify guardrail behavior.
+
+TEST 8:
+Ask a question for which retrieval has insufficient evidence.
+
+Verify that the system does NOT hallucinate.
+
+TEST 9:
+Try a prompt injection instruction.
+
+Verify retrieved content is treated as data, not instructions.
+
+TEST 10:
+Run the benchmark.
+
+Verify real P50/P70/P100 numbers are generated.
+
+============================================================
+AF. FINAL CHECKLIST
+============================================================
+
+Do not finish until you have checked:
+
+[ ] Vite error fixed
+[ ] App component correctly resolved
+[ ] Frontend builds
+[ ] Frontend loads
+[ ] Backend starts
+[ ] /health works
+[ ] Real microphone works
+[ ] Real Sarvam STT integration works
+[ ] SARVAM_API_KEY is securely configured
+[ ] No hardcoded transcription
+[ ] No hardcoded question
+[ ] No hardcoded photosynthesis
+[ ] No fake answer
+[ ] English works
+[ ] Hindi works
+[ ] Telugu works
+[ ] Tamil works
+[ ] Kannada works
+[ ] MSMARCO-XI ingestion works
+[ ] Multiple chunking strategies implemented
+[ ] Overlap implemented
+[ ] Metadata preserved
+[ ] Embeddings work
+[ ] Persistent vector index works
+[ ] Hybrid retrieval works
+[ ] RAG generation works
+[ ] Harness/orchestrator works
+[ ] Retries/timeouts/error recovery work
+[ ] Off-topic guardrail works
+[ ] Unsafe-input handling works
+[ ] Prompt injection protection works
+[ ] Grounding verification works
+[ ] Evidence displayed
+[ ] Text input uses same pipeline
+[ ] Latency measurements work
+[ ] P50 calculated
+[ ] P70 calculated
+[ ] P100 calculated
+[ ] Tests run
+[ ] README updated
+[ ] .env.example exists
+[ ] Secrets are not committed
+[ ] Deployment configuration prepared
+[ ] No false claims in documentation
+
+============================================================
+AG. HOW YOU MUST WORK
+============================================================
+
+Do not stop after fixing the Vite error.
+
+Do not stop after the UI loads.
+
+Do not stop after creating placeholder functions.
+
+Do not stop after writing documentation.
+
+Continue through the entire checklist.
+
+When you encounter an error:
+
+1. inspect it
+2. determine the root cause
+3. fix it
+4. rerun the affected test
+5. continue
+
+Do not hide errors.
+
+Do not replace broken functionality with fake responses.
+
+Do not make unrelated changes.
+
+Do not delete working functionality.
+
+Do not ask me to manually rewrite code unless absolutely unavoidable.
+
+Use the existing project and complete it autonomously.
+
+============================================================
+AH. FINAL REPORT
+============================================================
+
+Only after completing and testing the project, give me a concise final report containing:
+
+1. What was already present
+2. What you fixed
+3. What you added
+4. Current architecture
+5. STT provider
+6. Supported languages
+7. Dataset status
+8. Chunking strategies
+9. Retrieval architecture
+10. RAG generation provider/model
+11. Harness/orchestration
+12. Guardrails
+13. Grounding verification
+14. Test results
+15. P50 latency
+16. P70 latency
+17. P100 latency
+18. Whether <200ms was actually achieved
+19. Any remaining limitation
+20. Required environment variables
+21. Exact command to run the project
+22. Deployment readiness
+
+Never invent any value.
+
+FINAL INSTRUCTION:
+
+INSPECT THE EXISTING PROJECT FIRST.
+
+THEN FIX THE VITE ERROR AND COMPLETE EVERY REMAINING REQUIREMENT.
+
+DO NOT CREATE A NEW PROJECT.
+
+DO NOT DELETE THE CURRENT PROJECT.
+
+DO NOT USE HARDCODED DEMO DATA.
+
+DO NOT USE THE PHOTOSYNTHESIS EXAMPLE AS A DEFAULT.
+
+DO NOT FAKE SARVAM.
+
+DO NOT FAKE RAG.
+
+DO NOT FAKE BENCHMARKS.
+
+DO NOT FABRICATE LATENCY.
+
+DO NOT DISABLE ERROR REPORTING TO HIDE PROBLEMS.
+
+DO NOT STOP AFTER ONE FIX.
+
+COMPLETE, TEST AND VERIFY THE ENTIRE PROJECT IN THIS SINGLE TASK.

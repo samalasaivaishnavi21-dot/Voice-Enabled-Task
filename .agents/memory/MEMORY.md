@@ -1,0 +1,1 @@
+- [Voice RAG ingestion](voice-rag-ingestion.md) — oversized sentences must not cause sentence-overlap chunking to loop forever.

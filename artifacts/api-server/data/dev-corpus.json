@@ -1,0 +1,72 @@
+[
+  {
+    "id": "india-constitution",
+    "title": "The Constitution of India",
+    "source": "Development corpus · constitutional reference",
+    "language": "en",
+    "text": "The Constitution of India is the supreme legal document of the Republic of India. It came into effect on 26 January 1950. It establishes India as a sovereign, socialist, secular, democratic republic and sets out the structure, powers, and responsibilities of government."
+  },
+  {
+    "id": "fundamental-rights",
+    "title": "Fundamental Rights",
+    "source": "Development corpus · constitutional reference",
+    "language": "en",
+    "text": "Part III of the Constitution of India describes Fundamental Rights. These include equality before the law, freedoms such as speech and expression subject to reasonable restrictions, protection of life and personal liberty, freedom of religion, and cultural and educational rights."
+  },
+  {
+    "id": "indian-monsoon",
+    "title": "The Indian monsoon",
+    "source": "Development corpus · geography reference",
+    "language": "en",
+    "text": "The Indian summer monsoon is a seasonal wind system that brings most of India's annual rainfall between June and September. Differential heating of the land and surrounding ocean, together with pressure changes and the Himalayas, influences the monsoon circulation."
+  },
+  {
+    "id": "western-ghats",
+    "title": "The Western Ghats",
+    "source": "Development corpus · ecology reference",
+    "language": "en",
+    "text": "The Western Ghats are a mountain range running parallel to the western coast of India. They influence the southwest monsoon and contain many endemic species. Parts of the range are recognized as a UNESCO World Heritage natural site."
+  },
+  {
+    "id": "chandrayaan-3",
+    "title": "Chandrayaan-3",
+    "source": "Development corpus · space reference",
+    "language": "en",
+    "text": "Chandrayaan-3 was an Indian lunar exploration mission developed by the Indian Space Research Organisation. Its lander and rover soft-landed near the Moon's south polar region in August 2023, demonstrating a controlled landing capability."
+  },
+  {
+    "id": "indian-classical-dance",
+    "title": "Indian classical dance",
+    "source": "Development corpus · culture reference",
+    "language": "en",
+    "text": "Indian classical dance traditions combine movement, rhythm, music, expression, and storytelling. Bharatanatyam is associated with Tamil Nadu, Kathak developed in northern India, and Kuchipudi is associated with Andhra Pradesh."
+  },
+  {
+    "id": "water-cycle",
+    "title": "The water cycle",
+    "source": "Development corpus · science reference",
+    "language": "en",
+    "text": "The water cycle describes the continuous movement of water through evaporation, condensation, precipitation, infiltration, runoff, and collection. Solar energy drives evaporation, while cooling allows water vapour to condense into clouds."
+  },
+  {
+    "id": "photosynthesis",
+    "title": "Photosynthesis",
+    "source": "Development corpus · science reference",
+    "language": "en",
+    "text": "Photosynthesis is a process used by plants, algae, and some bacteria to convert light energy into chemical energy. In plants, chlorophyll absorbs light, carbon dioxide and water are used as inputs, and glucose is produced while oxygen is released as a by-product."
+  },
+  {
+    "id": "renewable-energy",
+    "title": "Renewable energy",
+    "source": "Development corpus · energy reference",
+    "language": "en",
+    "text": "Renewable energy comes from sources that are naturally replenished, including sunlight, wind, flowing water, geothermal heat, and sustainably managed biomass. Solar and wind generation do not require fuel combustion during operation, although their systems have manufacturing and land-use impacts."
+  },
+  {
+    "id": "indian-ocean",
+    "title": "The Indian Ocean",
+    "source": "Development corpus · geography reference",
+    "language": "en",
+    "text": "The Indian Ocean is the third-largest of the world's oceanic divisions. It is bounded by Africa to the west, Asia to the north, Australia to the east, and the Southern Ocean to the south. Its circulation is strongly shaped by seasonal monsoon winds."
+  }
+]

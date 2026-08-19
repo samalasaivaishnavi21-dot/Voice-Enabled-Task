@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: voice-rag
+    description: Voice-enabled retrieval augmented generation operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,54 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /voice-rag/status:
+    get:
+      operationId: getVoiceRagStatus
+      tags: [voice-rag]
+      summary: Get system readiness and index status
+      responses:
+        "200":
+          description: Current system status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoiceRagStatus"
+  /voice-rag/query:
+    post:
+      operationId: runVoiceRagQuery
+      tags: [voice-rag]
+      summary: Run a grounded text query through the RAG orchestrator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VoiceRagQueryInput"
+      responses:
+        "200":
+          description: Grounded query result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoiceRagQueryResponse"
+        "400":
+          description: Invalid query
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /voice-rag/metrics:
+    get:
+      operationId: getVoiceRagMetrics
+      tags: [voice-rag]
+      summary: Get measured latency samples and percentiles
+      responses:
+        "200":
+          description: Runtime latency analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoiceRagMetrics"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +83,147 @@ components:
           type: string
       required:
         - status
+    SupportedLanguage:
+      type: object
+      required: [label, code]
+      properties:
+        label:
+          type: string
+        code:
+          type: string
+    VoiceRagStatus:
+      type: object
+      required:
+        - dataset
+        - index
+        - sarvamConfigured
+        - languages
+        - retrieval
+        - generation
+      properties:
+        dataset:
+          type: object
+          required: [name, mode, documents, chunks]
+          properties:
+            name: { type: string }
+            mode: { type: string }
+            documents: { type: number }
+            chunks: { type: number }
+            lastIndexedAt: { type: ["string", "null"] }
+        index:
+          type: object
+          required: [type, embeddingModel, persistent]
+          properties:
+            type: { type: string }
+            embeddingModel: { type: string }
+            persistent: { type: boolean }
+        sarvamConfigured:
+          type: boolean
+        languages:
+          type: array
+          items:
+            $ref: "#/components/schemas/SupportedLanguage"
+        retrieval:
+          type: object
+          required: [vector, lexical, reranking]
+          properties:
+            vector: { type: string }
+            lexical: { type: string }
+            reranking: { type: string }
+        generation:
+          type: object
+          required: [mode, model]
+          properties:
+            mode: { type: string }
+            model: { type: string }
+    VoiceRagQueryInput:
+      type: object
+      required: [question, language]
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        language:
+          type: string
+          enum: [en-IN, hi-IN, te-IN, ta-IN, kn-IN]
+    TranscriptResponse:
+      type: object
+      required: [transcript, language, provider, latencyMs]
+      properties:
+        transcript: { type: string }
+        language: { type: string }
+        provider: { type: string }
+        latencyMs: { type: number }
+    Evidence:
+      type: object
+      required: [id, title, snippet, score, source, strategy]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        snippet: { type: string }
+        score: { type: number }
+        source: { type: string }
+        strategy: { type: string }
+    LatencyBreakdown:
+      type: object
+      required: [preprocessMs, vectorMs, lexicalMs, rerankMs, generationMs, groundingMs, totalMs]
+      properties:
+        sttMs: { type: ["number", "null"] }
+        preprocessMs: { type: number }
+        vectorMs: { type: number }
+        lexicalMs: { type: number }
+        rerankMs: { type: number }
+        generationMs: { type: number }
+        groundingMs: { type: number }
+        totalMs: { type: number }
+    VoiceRagQueryResponse:
+      type: object
+      required: [question, language, answer, evidence, grounding, guardrail, latency, generationMode]
+      properties:
+        question: { type: string }
+        language: { type: string }
+        answer: { type: string }
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/Evidence"
+        grounding:
+          type: object
+          required: [status, supportedClaims]
+          properties:
+            status: { type: string }
+            supportedClaims: { type: number }
+        guardrail:
+          type: object
+          required: [status, message]
+          properties:
+            status: { type: string }
+            message: { type: string }
+        latency:
+          $ref: "#/components/schemas/LatencyBreakdown"
+        generationMode: { type: string }
+    VoiceRagMetrics:
+      type: object
+      required: [sampleCount, targetMs, targetDefinition, percentiles, components]
+      properties:
+        sampleCount: { type: number }
+        targetMs: { type: number }
+        targetDefinition: { type: string }
+        percentiles:
+          type: object
+          required: [p50, p70, p100]
+          properties:
+            p50: { type: ["number", "null"] }
+            p70: { type: ["number", "null"] }
+            p100: { type: ["number", "null"] }
+        components:
+          type: object
+          additionalProperties:
+            type: number
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
 

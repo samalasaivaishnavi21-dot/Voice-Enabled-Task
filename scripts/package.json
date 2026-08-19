@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "hello": "tsx ./src/hello.ts",
+    "ingest:dataset": "tsx ./src/ingest_dataset.ts",
+    "benchmark:voice-rag": "tsx ./src/benchmark_voice_rag.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

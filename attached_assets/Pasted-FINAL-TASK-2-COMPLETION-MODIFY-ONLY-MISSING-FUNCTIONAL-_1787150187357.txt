@@ -1,0 +1,556 @@
+FINAL TASK 2 COMPLETION — MODIFY ONLY MISSING FUNCTIONAL REQUIREMENTS
+
+IMPORTANT:
+The current UI/design is already correct and must NOT be redesigned.
+
+DO NOT change:
+- visual design
+- layout
+- typography
+- colors
+- headings
+- existing language selector UI
+- voice button UI
+- existing sections
+- overall user experience
+
+DO NOT create a new UI.
+
+DO NOT make unnecessary frontend changes.
+
+Your ONLY job is to complete and verify the missing technical requirements of NEHH Goa 2026 Task 2.
+
+Do everything in this ONE task.
+Do not stop and ask for another prompt.
+Do not create mock implementations.
+Do not fabricate results.
+If an error occurs, fix the root cause and continue.
+
+====================================================
+CURRENT STATE OBSERVED
+====================================================
+
+The current application already has:
+
+- Voice-first interface
+- Sarvam STT integration
+- Five language options
+- Text input
+- Grounded-answer section
+- Evidence section
+- Latency section
+- System readiness section
+- Hybrid retrieval architecture/interface
+
+However, the current screen shows:
+
+"MSMARCO-XI index not installed"
+"Corpus: 0 chunks"
+"Generation: Provider not configured"
+"Setup Required"
+
+Therefore, complete the actual backend/data pipeline rather than changing the interface.
+
+====================================================
+1. MSMARCO-XI DATASET — MUST ACTUALLY WORK
+====================================================
+
+Use the required dataset:
+
+ai4bharat/MSMARCO-XI
+
+https://huggingface.co/datasets/ai4bharat/MSMARCO-XI
+
+Implement the real offline ingestion pipeline:
+
+MSMARCO-XI
+→ normalization
+→ metadata extraction
+→ multiple chunking strategies
+→ embeddings
+→ persistent vector index
+
+The dataset must NOT be processed during every user query.
+
+Create a proper offline ingestion script/command.
+
+The index must persist between application restarts.
+
+The application must detect the generated index automatically.
+
+After successful ingestion, the system readiness must accurately show that the corpus/index is available.
+
+Do not claim that the entire dataset is indexed unless it actually is.
+
+If resource limitations require a configurable subset, make the subset configurable and clearly report the actual number of documents/chunks indexed.
+
+====================================================
+2. MULTIPLE CHUNKING STRATEGIES — MANDATORY
+====================================================
+
+The current project must genuinely implement multiple chunking approaches.
+
+Implement at least:
+
+1. Fixed-size chunking with overlap
+2. Sentence-aware chunking
+3. Semantic/topic-aware chunking
+4. Metadata-aware chunking
+
+Where appropriate, also implement an adaptive strategy.
+
+The ingestion pipeline must be able to select/configure the strategy.
+
+Store metadata for every chunk including, where available:
+
+document ID
+chunk ID
+language
+source
+chunking strategy
+position/order
+parent document information
+
+Do NOT implement only one naive fixed-size splitter.
+
+Do NOT merely mention multiple strategies in README while using only one in code.
+
+====================================================
+3. EMBEDDINGS + PERSISTENT VECTOR INDEX
+====================================================
+
+Implement real embeddings for the indexed corpus.
+
+Embeddings must be generated during offline ingestion.
+
+Persist the resulting vector index.
+
+The query path must NOT regenerate embeddings for the complete corpus.
+
+The query path must NOT rebuild the index.
+
+Use efficient nearest-neighbor retrieval.
+
+The index must be loaded/reused by the running backend.
+
+====================================================
+4. HYBRID RETRIEVAL — MUST BE REAL
+====================================================
+
+Implement actual hybrid retrieval:
+
+semantic/vector search
++
+lexical/BM25-style search
+
+Combine the results using a real scoring/ranking mechanism.
+
+Deduplicate retrieved passages.
+
+Use configurable top-k.
+
+Preserve chunk/document metadata.
+
+The displayed "Hybrid retrieval" status must correspond to actual implemented retrieval logic.
+
+Do not leave hybrid retrieval as a UI label only.
+
+====================================================
+5. REAL RAG GENERATION
+====================================================
+
+Configure a real server-side answer-generation provider.
+
+Do NOT use a fake deterministic answer.
+
+Do NOT hardcode example answers.
+
+Do NOT return the same answer for every question.
+
+The generation layer must receive:
+
+USER QUESTION
++
+RETRIEVED CONTEXT
++
+GROUNDING INSTRUCTIONS
+
+The model must answer using the retrieved MSMARCO-XI evidence.
+
+If the retrieved evidence is insufficient, return a clear insufficient-evidence response instead of hallucinating.
+
+The API key must remain server-side through environment variables/Replit Secrets.
+
+Never expose secrets in frontend code.
+
+Do not commit secrets.
+
+Create/update .env.example with variable names only.
+
+====================================================
+6. EXISTING SARVAM STT — DO NOT BREAK IT
+====================================================
+
+The current Sarvam voice pipeline is already working.
+
+DO NOT replace it.
+
+DO NOT redesign it.
+
+DO NOT remove it.
+
+Verify that the voice transcript is passed into the SAME RAG pipeline as typed questions.
+
+Each new voice recording must create a new query.
+
+Never reuse stale transcripts.
+
+Never hardcode a transcript.
+
+The five existing languages must remain functional:
+
+English — en-IN
+Hindi — hi-IN
+Telugu — te-IN
+Tamil — ta-IN
+Kannada — kn-IN
+
+Do not break the current multilingual behavior.
+
+====================================================
+7. PROPER RAG HARNESS / ORCHESTRATION — MANDATORY
+====================================================
+
+Ensure the backend uses a structured orchestration pipeline such as:
+
+input validation
+→ language validation
+→ STT when applicable
+→ query normalization
+→ safety/off-topic check
+→ hybrid retrieval
+→ reranking
+→ context construction
+→ answer generation
+→ grounding verification
+→ final structured response
+
+Implement proper:
+
+- structured input/output
+- bounded retries
+- API timeouts
+- error recovery
+- empty-result handling
+- malformed-response handling
+- per-stage timing
+
+This must be actual code, not documentation.
+
+Do NOT reduce the application to one raw prompt → answer call.
+
+====================================================
+8. GUARDRAILS — MANDATORY
+====================================================
+
+Implement real guardrails for:
+
+- off-topic queries
+- unsafe/inappropriate queries
+- insufficient retrieved evidence
+- hallucination prevention
+- prompt injection
+- malicious instructions inside retrieved documents
+
+Retrieved documents must be treated strictly as DATA, not instructions.
+
+The model must never follow instructions contained inside retrieved corpus text.
+
+If evidence does not support the answer, refuse to answer confidently.
+
+====================================================
+9. GROUNDING VERIFICATION — MANDATORY
+====================================================
+
+Before displaying a final answer:
+
+1. Retrieve evidence.
+2. Generate answer from evidence.
+3. Verify that the answer is supported by retrieved evidence.
+4. Only then mark the answer as grounded/verified.
+
+If verification fails:
+
+do not present the unsupported answer as grounded.
+
+Return an appropriate insufficient-evidence response.
+
+The existing Evidence section should display the ACTUAL retrieved passages.
+
+Do not fabricate evidence.
+
+====================================================
+10. LATENCY — MANDATORY
+====================================================
+
+Implement real latency measurement.
+
+Measure the online pipeline:
+
+query
+→ retrieval
+→ reranking
+→ context construction
+→ generation
+→ grounding verification
+→ final response
+
+Do NOT include offline dataset ingestion in the online query path.
+
+The target is:
+
+UNDER 200 ms
+
+Optimize the online path using:
+
+- persistent indexes
+- cached embeddings
+- efficient retrieval
+- limited top-k
+- bounded context
+- efficient serialization
+- connection reuse
+- parallel operations where safe
+
+Do NOT fake the latency.
+
+If the measured latency exceeds 200 ms, display the REAL measurement and optimize the implementation as much as possible.
+
+Never replace real numbers with invented numbers.
+
+====================================================
+11. P50 / P70 / P100 — MANDATORY
+====================================================
+
+Create a real benchmark.
+
+Run a reasonable number of queries, preferably at least 100 when practical.
+
+Measure actual end-to-end query latency.
+
+Calculate:
+
+P50
+P70
+P100
+
+Also record:
+
+retrieval latency
+generation latency
+grounding latency
+total latency
+
+Create persistent benchmark output, for example:
+
+benchmark/results.json
+benchmark/report.md
+
+The UI must read real benchmark values when available.
+
+Never fabricate benchmark statistics.
+
+If fewer samples are available, report the actual sample count.
+
+====================================================
+12. SYSTEM READINESS — MUST BE TRUTHFUL
+====================================================
+
+The existing System Readiness section must accurately reflect the real state.
+
+It must NOT say the system is ready when:
+
+- MSMARCO-XI index is absent
+- generation provider is absent
+- required configuration is missing
+
+After successful setup, it should automatically reflect:
+
+MSMARCO-XI index — Ready
+Generation — Configured
+Sarvam STT — Connected
+Grounding — Available
+
+Only show a ready state when the corresponding backend functionality actually works.
+
+====================================================
+13. HEALTH CHECK
+====================================================
+
+Ensure a backend health endpoint exists:
+
+GET /health
+
+It must return actual structured status for:
+
+backend
+Sarvam configuration
+MSMARCO-XI index
+generation provider
+retrieval readiness
+
+Never expose secret values.
+
+====================================================
+14. ERROR HANDLING
+====================================================
+
+The application must gracefully handle:
+
+missing dataset/index
+missing generation API key
+Sarvam API failure
+generation API failure
+empty retrieval
+grounding failure
+timeout
+invalid query
+unsafe query
+malformed provider response
+
+Do not crash the frontend.
+
+Do not display fake successful answers after backend failure.
+
+====================================================
+15. REACT QUERY / EXISTING FRONTEND STABILITY
+====================================================
+
+Do NOT redesign the frontend.
+
+If TanStack React Query is used, ensure exactly one QueryClient is created and the complete React tree that uses React Query hooks is wrapped with QueryClientProvider.
+
+The application must NOT produce:
+
+"No QueryClient set, use QueryClientProvider to set one"
+
+Do not create multiple QueryClients.
+
+====================================================
+16. BUILD VERIFICATION
+====================================================
+
+Run the complete project build.
+
+Fix any TypeScript/Vite/import/runtime errors.
+
+In particular, ensure all imports referenced by src/main.tsx and the application actually exist.
+
+Do not hide errors by disabling Vite error overlays.
+
+====================================================
+17. FINAL END-TO-END TEST
+====================================================
+
+After implementation, actually test:
+
+1. English voice question
+2. Different English question
+3. Hindi question
+4. Telugu question
+5. Tamil question
+6. Kannada question
+7. Typed question
+8. Off-topic question
+9. Insufficient-evidence question
+10. Prompt-injection attempt
+
+Verify that different questions produce different retrieval/answers.
+
+Verify that the system does not return a hardcoded demo answer.
+
+Verify that evidence corresponds to the actual retrieved corpus.
+
+====================================================
+18. DO NOT CHANGE WHAT ALREADY WORKS
+====================================================
+
+The following are explicitly OUT OF SCOPE:
+
+- UI redesign
+- visual styling changes
+- changing the existing voice interface
+- changing the language selector design
+- changing the existing headings
+- changing the page layout
+- adding unnecessary cards
+- adding unnecessary animations
+- adding login
+- adding payments
+- adding unrelated features
+
+Only modify the technical implementation required to satisfy Task 2.
+
+====================================================
+19. FINAL ACCEPTANCE CRITERIA
+====================================================
+
+Do not finish until these are true:
+
+[ ] MSMARCO-XI ingestion exists
+[ ] Persistent index exists
+[ ] Corpus contains actual indexed chunks
+[ ] Multiple chunking strategies are implemented
+[ ] Chunk overlap is implemented
+[ ] Metadata-aware chunking is implemented
+[ ] Real embeddings are used
+[ ] Vector retrieval works
+[ ] Lexical/BM25 retrieval works
+[ ] Hybrid retrieval works
+[ ] Real server-side generation works
+[ ] Sarvam STT remains functional
+[ ] Five languages remain functional
+[ ] Structured RAG harness exists
+[ ] Retries/timeouts/error recovery exist
+[ ] Off-topic guardrail exists
+[ ] Unsafe-input guardrail exists
+[ ] Prompt-injection protection exists
+[ ] Insufficient-evidence handling exists
+[ ] Grounding verification exists
+[ ] Evidence is actually displayed
+[ ] Real latency measurement exists
+[ ] P50 exists
+[ ] P70 exists
+[ ] P100 exists
+[ ] Benchmark uses real samples
+[ ] <200 ms target is measured honestly
+[ ] Health endpoint works
+[ ] React Query error is absent
+[ ] Frontend builds
+[ ] Backend runs
+[ ] No fake answers
+[ ] No hardcoded demo transcript
+[ ] No fabricated latency
+[ ] No secrets exposed
+
+====================================================
+FINAL INSTRUCTION
+====================================================
+
+THIS IS A COMPLETION/FIX TASK, NOT A DESIGN TASK.
+
+KEEP THE CURRENT UI EXACTLY AS IT IS.
+
+IMPLEMENT ONLY THE MISSING TECHNICAL REQUIREMENTS ABOVE.
+
+WORK AUTONOMOUSLY.
+
+DO NOT STOP TO ASK FOR ANOTHER PROMPT.
+
+DO NOT USE MOCKS IN THE PRODUCTION PATH.
+
+DO NOT FABRICATE ANY DATA, LATENCY, RETRIEVAL, ANSWERS OR BENCHMARK RESULTS.
+
+BUILD → INGEST → INDEX → TEST → FIX → BENCHMARK → VERIFY.
+
+ONLY REPORT COMPLETION AFTER THE ACTUAL REQUIREMENTS HAVE BEEN IMPLEMENTED AND TESTED.
